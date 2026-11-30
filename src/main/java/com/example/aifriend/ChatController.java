@@ -2,6 +2,7 @@ package com.example.aifriend;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController 
@@ -49,18 +50,21 @@ public class ChatController {
     }
 
     @GetMapping("/talk") 
-    public String talk() {
+    public String talk(
+        @RequestParam(name="question") // <<html에 있는 name의 값을 가져옴
+        String question
+        ) {
         // 1. 프롬프트 객체를 만듦
         // 2. 시스템 프롬프트로 AI역할 설정
         // 3. 유저프롬프트로 유저의 실제 AI 질문 설정
         // 4. ai서버로 프롬프트 전송 그리고 응답대기
         // 5. 응답결과 리턴
         String role = "너는 초보 개발자를 돕는 친절한 한국인 코치야. 어려운 용어는 먼저 풀어서 설명해줘.";
-        String question = ""
+        String tellme = "좋은 프롬프트 만들기를 예제를 통해서 설명해줘.";
         return chatClient
                 .prompt()
                 .system(role)
-                .user("반가워")
+                .user(tellme)
                 .call()
                 .content();
     }

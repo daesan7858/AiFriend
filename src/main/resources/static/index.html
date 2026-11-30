@@ -7,11 +7,15 @@
 </head>
 <body>
     <h1>
-        안녕 난 대산이야
+        레이의 AI 친구
     </h1>
-    <hr>
-    <p>
-        우리의 첫번재 Spring Boot 웹 페이지야
-    </p>
+    <!-- 채팅결과 출력 영역 / list 이용 -->
+    <ol id="messages" aria-live="polite"></ol>
+    <!-- 입력 영역 -->
+    <form id="chat-form">
+        <label for="question">질문</label>
+        <input id="question" name="question" required>
+        <button type="submit">보내기</button>
+    </form>
 </body>
 </html>
